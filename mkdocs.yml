@@ -1,0 +1,89 @@
+site_name: Salida Grocery Tax Initiative
+site_description: A citizen ballot measure to eliminate the City Sales Tax on Food for Home Consumption in Salida, Colorado — and a public lesson in tax progressivity.
+site_url: https://jeromoney.github.io/salida-grocery-tax-initiative/
+repo_url: https://github.com/jeromoney/salida-grocery-tax-initiative
+repo_name: jeromoney/salida-grocery-tax-initiative
+edit_uri: edit/main/
+
+# Use the repo root as the docs source so existing markdown files
+# (README.md, CONTEXT.md, docs/adr/, petition/, messaging/, research/)
+# remain in place and the Git history stays clean. The mkdocs-same-dir
+# plugin enables docs_dir: '.' which is otherwise disallowed.
+docs_dir: .
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.action.edit
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: green
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - same-dir
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+# Files mkdocs should not try to render as site pages.
+exclude_docs: |
+  .github/
+  .claude/
+  .git/
+  site/
+  _budget2026.txt
+  _homerule_matrix.txt
+
+nav:
+  - Home: README.md
+  - Context: CONTEXT.md
+  - Decisions:
+      - docs/adr/0001-hybrid-bocc-then-petition.md
+      - docs/adr/0002-exempt-only-general-fund-layer.md
+      - docs/adr/0003-direct-citizen-petition-with-ai-narrative.md
+      - docs/adr/0004-ai-authored-human-sponsored-radical-transparency.md
+      - docs/adr/0005-progressivity-education-as-campaign-purpose.md
+      - docs/adr/0006-public-github-repo-as-source-of-truth.md
+      - docs/adr/0007-pivot-from-chaffee-county-to-salida.md
+      - docs/adr/0008-exempt-full-3-percent-including-streets-fund.md
+  - Petition:
+      - petition/draft-v1.md
+      - petition/draft-v2.md
+  - Messaging:
+      - messaging/streets-fund-qa.md
+  - Research:
+      - research/precedent-colorado-grocery-tax-repeals.md

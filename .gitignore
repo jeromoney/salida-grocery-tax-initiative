@@ -1,0 +1,22 @@
+# Claude Code local settings (personal, not campaign content)
+.claude/settings.local.json
+
+# MkDocs build output
+/site/
+
+# Python (for local mkdocs runs)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
